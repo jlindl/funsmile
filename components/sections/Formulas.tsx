@@ -1,7 +1,10 @@
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Icon from "@/components/ui/Icon";
+import { getContent } from "@/lib/content";
 import { formulas } from "@/lib/products";
+
+const home = getContent("uk").home;
 
 const cards = [
   {
@@ -10,7 +13,7 @@ const cards = [
     bg: "bg-berry",
     soft: "bg-berry-soft",
     text: "text-berry",
-    who: "For everyday cavity protection.",
+    who: "The one with fluoride.",
   },
   {
     key: "fluoride-free" as const,
@@ -18,7 +21,7 @@ const cards = [
     bg: "bg-leaf",
     soft: "bg-leaf-soft",
     text: "text-leaf",
-    who: "Fluoride-free, powered by nano‑HA.",
+    who: "The one without.",
   },
 ];
 
@@ -28,9 +31,9 @@ export default function Formulas() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Two formulas"
-            title={<>Fluoride or <span className="whitespace-nowrap">fluoride-free?</span> You choose.</>}
-            sub="Same flavours, same pump, same fun. The only difference is the active ingredient: fluoride, or nano-hydroxyapatite."
+            eyebrow="Two versions"
+            title={<>Fluoride or <span className="whitespace-nowrap">fluoride free?</span> You choose.</>}
+            sub={home.insideBody[0]}
           />
         </Reveal>
 
@@ -68,7 +71,7 @@ export default function Formulas() {
           })}
         </div>
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-muted">
-          Not sure which is right for you or your family? Ask your dentist. Usage and age guidance will be printed on every pack.
+          {home.insideBody[1]}
         </p>
       </div>
     </section>

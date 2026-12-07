@@ -1,15 +1,31 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Bubbles from "@/components/ui/Bubbles";
 import Icon from "@/components/ui/Icon";
-import { flavours, LAUNCH_YEAR } from "@/lib/products";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-export default function Waitlist() {
+export type WaitlistProps = {
+  /** Market id, saved with every sign-up. */
+  market: string;
+  flavours: { slug: string; short: string; colour: string }[];
+  copy: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    legend: string;
+    emailLabel: string;
+    button: string;
+    sending: string;
+    doneTitle: string;
+    doneBody: string;
+    error: string;
+  };
+};
+
+export default function Waitlist({ market, flavours, copy }: WaitlistProps) {
   const [email, setEmail] = useState("");
   const [flavour, setFlavour] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -21,7 +37,7 @@ export default function Waitlist() {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, flavour }),
+        body: JSON.stringify({ email, flavour, market, page: window.location.pathname }),
       });
       setStatus(res.ok ? "done" : "error");
     } catch {
@@ -33,31 +49,14 @@ export default function Waitlist() {
     <section id="waitlist" className="scroll-mt-28 px-3 py-12 sm:px-5 sm:py-24">
       <div className="relative mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] bg-gradient-to-br from-candy via-[#b94dd6] to-sky px-5 py-12 sm:rounded-[3rem] sm:px-12 sm:py-24">
         <Bubbles count={8} />
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] lg:block">
-          {flavours.map((f, i) => (
-            <Image
-              key={f.slug}
-              src={f.image}
-              alt=""
-              width={320}
-              height={1500}
-              className="absolute h-[380px] w-auto animate-float drop-shadow-[0_24px_24px_rgba(30,27,75,0.3)]"
-              style={{ left: `${10 + i * 26}%`, top: `${18 + (i % 2) * 6}%`, "--tilt": `${(i - 1) * 12}deg`, animationDelay: `${i * -2}s` } as React.CSSProperties}
-            />
-          ))}
-        </div>
 
         <div className="relative max-w-xl text-white">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-4 py-1.5 font-display text-sm font-semibold">
             <Icon name="sparkle" className="h-4 w-4" />
-            The launch list
+            {copy.eyebrow}
           </p>
-          <h2 className="mt-4 font-display text-[2.6rem] font-semibold leading-[0.98] tracking-tight sm:text-6xl">
-            Be first to try FunSmile in {LAUNCH_YEAR}.
-          </h2>
-          <p className="mt-5 text-lg text-white/90">
-            Get the launch date, early access and the odd flavour sneak peek. No spam, just smiles.
-          </p>
+          <h2 className="mt-4 font-display text-[2.6rem] font-semibold leading-[0.98] tracking-tight sm:text-6xl">{copy.title}</h2>
+          <p className="mt-5 text-lg text-white/90">{copy.sub}</p>
 
           {status === "done" ? (
             <motion.div
@@ -72,14 +71,15 @@ export default function Waitlist() {
                 <BubbleBurst />
               </span>
               <div>
-                <p className="font-display text-2xl font-semibold">You&rsquo;re on the list!</p>
-                <p className="mt-1 text-ink-muted">We&rsquo;ll email you as soon as FunSmile is ready to launch.</p>
+                <p className="font-display text-2xl font-semibold">{copy.doneTitle}</p>
+                <p className="mt-1 text-ink-muted">{copy.doneBody}</p>
               </div>
             </motion.div>
           ) : (
             <form onSubmit={submit} className="mt-10">
+              <input type="hidden" name="market" value={market} />
               <fieldset>
-                <legend className="font-display text-lg font-semibold">Your favourite flavour (optional)</legend>
+                <legend className="font-display text-lg font-semibold">{copy.legend}</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {flavours.map((f) => {
                     const on = flavour === f.slug;
@@ -99,7 +99,7 @@ export default function Waitlist() {
                 </div>
               </fieldset>
               <div className="mt-6 flex flex-col gap-3 rounded-[2rem] bg-white p-2 shadow-[0_10px_30px_-10px_rgba(30,27,75,0.4)] sm:flex-row">
-                <label htmlFor="waitlist-email" className="sr-only">Email address</label>
+                <label htmlFor="waitlist-email" className="sr-only">{copy.emailLabel}</label>
                 <input
                   id="waitlist-email"
                   type="email"
@@ -115,12 +115,12 @@ export default function Waitlist() {
                   disabled={status === "sending"}
                   className="rounded-full bg-candy px-7 py-3.5 font-display text-lg font-semibold text-white shadow-[0_5px_0_0_var(--color-candy-deep)] transition hover:translate-y-1 hover:shadow-[0_1px_0_0_var(--color-candy-deep)] disabled:opacity-60"
                 >
-                  {status === "sending" ? "Joining…" : "Count me in"}
+                  {status === "sending" ? copy.sending : copy.button}
                 </button>
               </div>
               {status === "error" && (
                 <p role="alert" className="mt-3 font-semibold">
-                  Something went wrong. Please try again.
+                  {copy.error}
                 </p>
               )}
             </form>

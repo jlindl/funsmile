@@ -6,8 +6,8 @@ import { LAUNCH_YEAR } from "@/lib/products";
 
 const stats = [
   { value: 3, label: "yummy flavours", bg: "bg-melon", size: "h-36 w-36 sm:h-40 sm:w-40 lg:h-44 lg:w-44" },
-  { value: 2, label: "formulas", bg: "bg-berry", size: "h-36 w-36 sm:h-40 sm:w-40" },
-  { value: 60, suffix: "g", label: "no-mess pump", bg: "bg-candy", size: "h-36 w-36 sm:h-40 sm:w-40 lg:h-48 lg:w-48" },
+  { value: 2, label: "versions", bg: "bg-berry", size: "h-36 w-36 sm:h-40 sm:w-40" },
+  { value: 60, suffix: "ml", label: "no-mess pump", bg: "bg-candy", size: "h-36 w-36 sm:h-40 sm:w-40 lg:h-48 lg:w-48" },
   { value: LAUNCH_YEAR, from: 2000, label: "launch year", bg: "bg-sky", size: "h-36 w-36 sm:h-40 sm:w-40 lg:h-44 lg:w-44" },
 ];
 

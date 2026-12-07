@@ -9,7 +9,10 @@ import Highlight from "@/components/ui/Highlight";
 import Reveal from "@/components/ui/Reveal";
 import Wave from "@/components/ui/Wave";
 import Icon from "@/components/ui/Icon";
+import { getContent } from "@/lib/content";
 import { flavours, formulas, type Formula } from "@/lib/products";
+
+const home = getContent("uk").home;
 
 const tabs: Formula[] = ["fluoride", "fluoride-free"];
 
@@ -24,14 +27,14 @@ export default function Range() {
             eyebrow="The range"
             title={
               <>
-                Three flavours. <Highlight className="text-berry" curve="text-candy">Your</Highlight> formula.
+                Three flavours. <Highlight className="text-berry" curve="text-candy">Your</Highlight> version.
               </>
             }
-            sub="Every FunSmile flavour comes with fluoride, or fluoride-free with nano-hydroxyapatite, in our no-mess 60g pump."
+            sub={home.flavoursSub}
           />
         </Reveal>
 
-        <div role="tablist" aria-label="Formula" className="mx-auto mt-8 flex w-fit sm:mt-10 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-line">
+        <div role="tablist" aria-label="Version" className="mx-auto mt-8 flex w-fit sm:mt-10 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-line">
           {tabs.map((t) => {
             const active = t === formula;
             return (
@@ -77,7 +80,7 @@ export default function Range() {
                   transition={{ type: "spring", stiffness: 120, damping: 16, delay: i * 0.1 }}
                 >
                   <Tilt className="h-full">
-                    <PackCard flavour={f} formula={formula} />
+                    <PackCard market="uk" flavour={f} version={formula} />
                   </Tilt>
                 </motion.div>
               ))}

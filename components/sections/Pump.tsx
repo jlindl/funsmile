@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Bubbles from "@/components/ui/Bubbles";
 import Wave from "@/components/ui/Wave";
+import PackArt from "@/components/PackArt";
 import { flavours } from "@/lib/products";
 
 const steps = [
   { n: "1", title: "Pop the cap", body: "The clear cap keeps the nozzle clean between brushes.", bg: "bg-candy" },
-  { n: "2", title: "Press the pump", body: "One press gives a neat, measured amount. No squeezing, no waste.", bg: "bg-sky" },
+  { n: "2", title: "Press the pump", body: "One press gives a neat, measured amount. No squeezing.", bg: "bg-sky" },
   { n: "3", title: "Brush & smile", body: "Two minutes of flavour, twice a day. The easy bit.", bg: "bg-berry" },
 ];
 
@@ -20,15 +20,14 @@ export default function Pump() {
           <Reveal className="relative order-2 flex h-[400px] items-center justify-center sm:h-[480px] lg:order-1">
             <div aria-hidden className="absolute aspect-square w-[min(92%,400px)] rounded-full bg-gradient-to-br from-candy-soft to-sky-soft" />
             <Bubbles tint="#ff3d97" count={7} />
-            <Image
-              src={flavours[2].image}
-              alt="FunSmile Blue Raspberry toothpaste pump pack"
-              width={320}
-              height={1500}
+            <PackArt
+              flavour={flavours[0]}
+              version="fluoride"
+              alt="FunSmile Blue Raspberry toothpaste pump"
               className="relative h-[340px] w-auto rotate-6 drop-shadow-[0_24px_24px_rgba(30,27,75,0.2)] sm:h-[440px]"
             />
             <span className="absolute left-[10%] top-[14%] -rotate-6 rounded-full bg-white px-4 py-2 font-display text-lg font-semibold text-berry shadow-lg">
-              60g pump
+              60ml pump
             </span>
             <span className="absolute bottom-[16%] right-[8%] rotate-6 rounded-full bg-candy px-4 py-2 font-display text-lg font-semibold text-white shadow-lg">
               No mess!
@@ -41,7 +40,7 @@ export default function Pump() {
                 align="left"
                 eyebrow="The pump"
                 title={<>Goodbye, <span className="whitespace-nowrap">squeezed-flat</span> tubes.</>}
-                sub="FunSmile comes in a stand-up 60g pump that looks great by the sink and dispenses right to the last brush."
+                sub="FunSmile comes in a stand-up 60ml pump that looks great by the sink. One press gives a neat, measured amount."
               />
             </Reveal>
             <ol className="mt-10 space-y-4">
