@@ -1,0 +1,111 @@
+name: SEO generate
+
+# Writes one blog post for one market with the content engine (scripts/seo-engine/).
+#
+# SWITCHED OFF BY DEFAULT. Scheduled runs only happen when the repository variable
+# SEO_ENGINE is set to "on". Unset, "paused" or anything else means no scheduled runs.
+# The weekly SEO check sets SEO_ENGINE=paused when Google is not keeping up with recent
+# posts (fewer than 7 in 10 showing); set it back to "on" to resume. Manual runs always work.
+#
+# Pace: at most one post a week per market. UK on Tuesdays, US on Thursdays, and the
+# engine itself refuses to write if that market published in the last 7 days.
+#
+# PUBLISH_MODE (repository variable, default "pr"):
+#   pr    The post is opened as a pull request. Nothing goes live until it is merged.
+#   auto  The post is committed straight to the default branch and goes live on the
+#         next Vercel deploy. No manual merge.
+#
+# Needs the repository secret ANTHROPIC_API_KEY (and API credit on that account).
+# Optional secret INDEXNOW_KEY: in auto mode the new URL is sent to IndexNow after deploy.
+
+on:
+  schedule:
+    - cron: "0 5 * * 2" # UK, Tuesday 05:00 UTC
+    - cron: "0 5 * * 4" # US, Thursday 05:00 UTC
+  workflow_dispatch:
+    inputs:
+      market:
+        description: Market to write for
+        type: choice
+        options: [uk, us]
+        default: uk
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: seo-generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.SEO_ENGINE == 'on' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
+      MARKET: ${{ inputs.market || (github.event.schedule == '0 5 * * 4' && 'us' || 'uk') }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      TZ: Europe/London
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Write the next post
+        id: write
+        run: node scripts/seo-engine/generate.mjs --market "$MARKET"
+
+      - name: Check the post, build and check the built pages
+        if: steps.write.outputs.file != ''
+        run: |
+          node scripts/check-claims.mjs "${{ steps.write.outputs.file }}"
+          npm run build
+          npm run check:seo
+        env:
+          VERCEL_ENV: production
+
+      - name: Publish
+        if: steps.write.outputs.file != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.write.outputs.file }}"
+          if [ "$PUBLISH_MODE" = "auto" ]; then
+            git commit -m "SEO engine ($MARKET): ${{ steps.write.outputs.title }}"
+            git pull --rebase origin "$DEFAULT_BRANCH"
+            git push origin "HEAD:$DEFAULT_BRANCH"
+          else
+            branch="seo/$MARKET-$(date +%F)"
+            git checkout -b "$branch"
+            git commit -m "SEO engine ($MARKET): ${{ steps.write.outputs.title }}"
+            git push origin "$branch"
+            gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+              --title "SEO engine ($MARKET): ${{ steps.write.outputs.title }}" \
+              --body "New $MARKET blog post written by the content engine. It passed the claims check and the built-page check. Merging publishes it at ${{ steps.write.outputs.url }}"
+          fi
+
+      - name: Tell IndexNow (auto mode, after the deploy has had time to finish)
+        if: steps.write.outputs.file != '' && env.PUBLISH_MODE == 'auto' && env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          sleep 300
+          node scripts/indexnow.mjs "${{ steps.write.outputs.url }}" || echo "IndexNow submit failed; run it by hand later."
+
+      - name: Report a failed run
+        if: failure()
+        run: |
+          gh issue create --title "SEO engine ($MARKET): run failed ($(date +%F))" \
+            --body "The run stopped before publishing. If the log mentions credit or authentication, top up or replace ANTHROPIC_API_KEY. Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

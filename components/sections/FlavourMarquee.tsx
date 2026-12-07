@@ -1,12 +1,13 @@
-import Image from "next/image";
 import Marquee from "@/components/ui/Marquee";
 import Icon from "@/components/ui/Icon";
 import { flavours } from "@/lib/products";
 
 const extras = [
-  { label: "Fluoride", icon: "shield" as const },
-  { label: "Fluoride-free with nano‑HA", icon: "leaf" as const },
-  { label: "Lab tested", icon: "flask" as const },
+  { label: "1450ppm fluoride", icon: "shield" as const },
+  { label: "Fluoride free with nano-hydroxyapatite", icon: "leaf" as const },
+  { label: "Sugar free", icon: "drop" as const },
+  { label: "SLS free", icon: "check" as const },
+  { label: "Vegan", icon: "leaf" as const },
   { label: "No-mess pump", icon: "pump" as const },
 ];
 
@@ -20,9 +21,7 @@ export default function FlavourMarquee() {
             className="flex items-center gap-3 rounded-full py-2 pl-2 pr-6 font-display text-xl font-semibold text-white sm:text-3xl"
             style={{ background: f.colour }}
           >
-            <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white/90 sm:h-12 sm:w-12">
-              <Image src={f.image} alt="" width={40} height={180} className="h-10 w-auto rotate-12" />
-            </span>
+            <span aria-hidden className="h-10 w-10 rounded-full bg-white/90 ring-4 ring-inset sm:h-12 sm:w-12" style={{ "--tw-ring-color": f.pop } as React.CSSProperties} />
             {f.name}
           </span>
         ))}
