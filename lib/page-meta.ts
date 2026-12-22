@@ -14,7 +14,7 @@ export function homeMetadata(market: MarketId): Metadata {
   return pageMetadata({ market, path: pagePath(market, "home"), title: h.metaTitle, description: h.metaDescription, alternates: pageAlternates("home"), og: "home", absoluteTitle: true });
 }
 
-export function shellMetadata(market: MarketId, key: "hub" | "fluoride" | "adults" | "kids" | "labTests"): Metadata {
+export function shellMetadata(market: MarketId, key: "hub" | "fluoride" | "adults" | "nonMint" | "kids" | "labTests"): Metadata {
   const page = getContent(market).pages[key];
   if (!page) throw new Error(`No "${key}" content for market "${market}"`);
   return pageMetadata({

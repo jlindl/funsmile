@@ -37,7 +37,7 @@ const MARKETS = {
       "Two versions in the UK: one with 1450ppm fluoride, one fluoride free with 3% nano-hydroxyapatite.",
       "Both versions are sugar free, SLS free and vegan.",
     ],
-    links: ["/fluoride-free-toothpaste", "/fluoride-toothpaste", "/flavoured-toothpaste-for-adults", "/kids-flavoured-toothpaste", "/faq", "/flavours/blue-raspberry", "/flavours/strawberry-smile", "/flavours/watermelon-wave"],
+    links: ["/fluoride-free-toothpaste", "/fluoride-toothpaste", "/flavoured-toothpaste-for-adults", "/non-mint-toothpaste", "/kids-flavoured-toothpaste", "/faq", "/flavours/blue-raspberry", "/flavours/strawberry-smile", "/flavours/watermelon-wave"],
   },
   us: {
     language: "American English (en-US): flavor, color, sulfate",
@@ -48,7 +48,7 @@ const MARKETS = {
       "One formula in the US: fluoride free with 3% nano-hydroxyapatite.",
       "It is sugar free, SLS free and vegan.",
     ],
-    links: ["/us/hydroxyapatite-toothpaste", "/us/flavored-toothpaste-for-adults", "/us/kids-fluoride-free-toothpaste", "/us/faq", "/us/flavors/blue-raspberry", "/us/flavors/strawberry-smile", "/us/flavors/watermelon-wave"],
+    links: ["/us/hydroxyapatite-toothpaste", "/us/flavored-toothpaste-for-adults", "/us/non-mint-toothpaste", "/us/kids-fluoride-free-toothpaste", "/us/faq", "/us/flavors/blue-raspberry", "/us/flavors/strawberry-smile", "/us/flavors/watermelon-wave"],
   },
 };
 

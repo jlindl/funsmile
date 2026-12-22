@@ -49,6 +49,7 @@ jobs:
       PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
       MARKET: ${{ inputs.market || (github.event.schedule == '0 5 * * 4' && 'us' || 'uk') }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       TZ: Europe/London
     steps:
@@ -98,8 +99,6 @@ jobs:
 
       - name: Tell IndexNow (auto mode, after the deploy has had time to finish)
         if: steps.write.outputs.file != '' && env.PUBLISH_MODE == 'auto' && env.INDEXNOW_KEY != ''
-        env:
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
           sleep 300
           node scripts/indexnow.mjs "${{ steps.write.outputs.url }}" || echo "IndexNow submit failed; run it by hand later."

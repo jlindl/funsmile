@@ -7,13 +7,13 @@ import { SITE_HOST } from "@/lib/site";
 
 /**
  * Open Graph images, 1200x630, generated at build time: /og/<market>/<slug>.
- * Slugs: home, hub, fluoride, adults, kids, faq, blog and each flavour slug.
+ * Slugs: home, hub, fluoride, adults, nonMint, kids, faq, blog and each flavour slug.
  * Text and colour only: no pack photos, prices or claims beyond the page title.
  */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
-const PAGE_SLUGS: PageKey[] = ["home", "hub", "fluoride", "adults", "kids", "faq", "blog"];
+const PAGE_SLUGS: PageKey[] = ["home", "hub", "fluoride", "adults", "nonMint", "kids", "faq", "blog"];
 
 export function generateStaticParams() {
   return marketIds.flatMap((market) => [
@@ -29,7 +29,7 @@ function titleFor(market: MarketId, slug: string): { title: string; colour: stri
   if (slug === "home") return { title: c.home.h1, colour: "#ff3d97" };
   if (slug === "faq") return { title: c.faq.h1, colour: "#2346d8" };
   if (slug === "blog") return { title: c.blog.h1, colour: "#2346d8" };
-  const page = c.pages[slug as "hub" | "fluoride" | "adults" | "kids"];
+  const page = c.pages[slug as "hub" | "fluoride" | "adults" | "nonMint" | "kids"];
   return page ? { title: page.h1, colour: slug === "hub" ? "#19a35a" : "#2346d8" } : null;
 }
 
