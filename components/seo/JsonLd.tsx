@@ -1,0 +1,6 @@
+/** Server-rendered JSON-LD. Pass one object or several: they are wrapped in a single @graph. */
+export default function JsonLd({ data }: { data: object | object[] }) {
+  const graph = Array.isArray(data) ? data : [data];
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}

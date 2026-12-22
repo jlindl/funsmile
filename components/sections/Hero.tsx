@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Fragment, useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import Button from "@/components/ui/Button";
@@ -8,7 +7,8 @@ import Bubbles from "@/components/ui/Bubbles";
 import Highlight from "@/components/ui/Highlight";
 import Icon from "@/components/ui/Icon";
 import Wave from "@/components/ui/Wave";
-import { flavours, LAUNCH_YEAR } from "@/lib/products";
+import PackArt from "@/components/PackArt";
+import { flavours, LAUNCH_YEAR, type Flavour } from "@/lib/products";
 
 // Fan layout for the three packs: offset, tilt, stacking, parallax depth.
 const fan = [
@@ -17,13 +17,22 @@ const fan = [
   { x: "64%", rotate: 14, z: 2, depth: 24, delay: 0.3 },
 ];
 
-const trust = [
-  { icon: "flask" as const, label: "Lab tested", colour: "bg-sky" },
-  { icon: "shield" as const, label: "Certified safe", colour: "bg-berry" },
-  { icon: "leaf" as const, label: "Fluoride or nano‑HA", colour: "bg-leaf" },
+const chipLooks = [
+  { icon: "drop" as const, colour: "bg-sky" },
+  { icon: "check" as const, colour: "bg-berry" },
+  { icon: "leaf" as const, colour: "bg-leaf" },
 ];
 
-export default function Hero() {
+type Copy = { eyebrow: string; h1: string; intro: string; primaryCta: string; secondaryCta: string; chips: string[] };
+
+/**
+ * UK homepage hero. All words come from content/uk via the `copy` prop.
+ * Nothing here starts at opacity 0: the headline and packs are visible in the first paint
+ * (they only slide and scale in), so the hero does not hold back LCP. Keep that when rebuilding.
+ */
+export default function Hero({ copy }: { copy: Copy }) {
+  const words = copy.h1.split(" ");
+  const last = words.pop() ?? "";
   const reduce = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -46,7 +55,7 @@ export default function Hero() {
   const copyOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
   const enter = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const } };
+    reduce ? {} : { initial: { y: 22 }, animate: { y: 0 }, transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const } };
 
   return (
     <section ref={ref} onPointerMove={onMove} className="relative overflow-hidden bg-gradient-to-b from-white via-white to-blush">
@@ -54,11 +63,11 @@ export default function Hero() {
         <motion.div style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}>
           <motion.p {...enter(0)} className="inline-flex items-center gap-2 rounded-full bg-sky-soft px-4 py-2 font-display font-semibold text-sky-deep">
             <Icon name="sparkle" className="h-4 w-4" />
-            Brand new · Launching {LAUNCH_YEAR}
+            {copy.eyebrow}
           </motion.p>
 
           <h1 className="mt-6 font-display text-[clamp(3.1rem,7.4vw,6rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-balance">
-            {["Brushing", "just", "got"].map((w, i) => (
+            {words.map((w, i) => (
               <Fragment key={w}>
                 <PopWord delay={0.08 + i * 0.08} reduce={!!reduce}>
                   {w}
@@ -66,28 +75,31 @@ export default function Hero() {
               </Fragment>
             ))}
             <PopWord delay={0.36} reduce={!!reduce} bouncy>
-              <Highlight>delicious!</Highlight>
+              <Highlight>{last}</Highlight>
             </PopWord>
           </h1>
 
           <motion.p {...enter(0.16)} className="mt-7 max-w-xl text-lg text-ink-muted sm:text-xl">
-            Meet Watermelon Fresh, Cotton Candy and Blue Raspberry. Seriously tasty toothpaste with fluoride, or fluoride-free with nano-hydroxyapatite. Lab tested to keep smiles healthy.
+            {copy.intro}
           </motion.p>
 
           <motion.div {...enter(0.24)} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button href="#waitlist" className="w-full sm:w-auto">Get notified at launch</Button>
-            <Button href="#range" variant="outline" className="w-full sm:w-auto">Meet the flavours</Button>
+            <Button href="#waitlist" className="w-full sm:w-auto">{copy.primaryCta}</Button>
+            <Button href="#range" variant="outline" className="w-full sm:w-auto">{copy.secondaryCta}</Button>
           </motion.div>
 
           <motion.ul {...enter(0.32)} className="mt-8 flex flex-wrap gap-2 sm:mt-10 sm:gap-3">
-            {trust.map((t) => (
-              <li key={t.label} className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 font-display font-medium text-ink-soft shadow-sm ring-1 ring-line">
-                <span className={`grid h-7 w-7 place-items-center rounded-full text-white ${t.colour}`}>
-                  <Icon name={t.icon} className="h-4 w-4" />
-                </span>
-                {t.label}
-              </li>
-            ))}
+            {copy.chips.map((label, i) => {
+              const look = chipLooks[i % chipLooks.length];
+              return (
+                <li key={label} className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 font-display font-medium text-ink-soft shadow-sm ring-1 ring-line">
+                  <span className={`grid h-7 w-7 place-items-center rounded-full text-white ${look.colour}`}>
+                    <Icon name={look.icon} className="h-4 w-4" />
+                  </span>
+                  {label}
+                </li>
+              );
+            })}
           </motion.ul>
         </motion.div>
 
@@ -98,7 +110,7 @@ export default function Hero() {
           <Blob />
           <Bubbles tint="#2ec5f5" count={8} />
           {flavours.map((f, i) => (
-            <Pack key={f.slug} index={i} src={f.image} name={f.name} sx={sx} sy={sy} reduce={!!reduce} />
+            <Pack key={f.slug} index={i} flavour={f} sx={sx} sy={sy} reduce={!!reduce} />
           ))}
           <LaunchSeal />
         </motion.div>
@@ -113,8 +125,8 @@ function PopWord({ children, delay, reduce, bouncy }: { children: React.ReactNod
   return (
     <motion.span
       className="inline-block"
-      initial={reduce ? false : { opacity: 0, y: 40, rotate: bouncy ? -8 : 0, scale: bouncy ? 0.6 : 1 }}
-      animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+      initial={reduce ? false : { y: 40, rotate: bouncy ? -8 : 0, scale: bouncy ? 0.6 : 1 }}
+      animate={{ y: 0, rotate: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: bouncy ? 260 : 200, damping: bouncy ? 11 : 18, delay }}
     >
       {children}
@@ -124,15 +136,13 @@ function PopWord({ children, delay, reduce, bouncy }: { children: React.ReactNod
 
 function Pack({
   index,
-  src,
-  name,
+  flavour,
   sx,
   sy,
   reduce,
 }: {
   index: number;
-  src: string;
-  name: string;
+  flavour: Flavour;
   sx: MotionValue<number>;
   sy: MotionValue<number>;
   reduce: boolean;
@@ -145,16 +155,15 @@ function Pack({
       {/* Positioning lives on a plain div: framer-motion owns transform on the animated one. */}
       <div style={{ transform: `translate(-50%, -50%) translateX(${f.x})` }}>
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 90, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          initial={reduce ? false : { y: 90, scale: 0.9 }}
+          animate={{ y: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.25 + f.delay }}
         >
           <div className="animate-float" style={{ "--tilt": `${f.rotate}deg`, animationDelay: `${index * -2}s` } as React.CSSProperties}>
-            <Image
-              src={src}
-              alt={`FunSmile ${name} toothpaste`}
-              width={320}
-              height={1500}
+            <PackArt
+              flavour={flavour}
+              version="fluoride"
+              alt={`FunSmile ${flavour.name} toothpaste pump`}
               priority
               className="h-[300px] w-auto drop-shadow-[0_28px_28px_rgba(30,27,75,0.22)] sm:h-[480px]"
             />

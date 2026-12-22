@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Bubbles from "@/components/ui/Bubbles";
 import Icon from "@/components/ui/Icon";
+import PackArt from "@/components/PackArt";
 import { flavours } from "@/lib/products";
+import { flavourPath } from "@/lib/routes";
 
 export default function FlavourPicker() {
   const [active, setActive] = useState(flavours[0].slug);
@@ -58,11 +59,10 @@ export default function FlavourPicker() {
                 transition={{ type: "spring", stiffness: 180, damping: 16 }}
                 className="relative"
               >
-                <Image
-                  src={f.image}
-                  alt={`FunSmile ${f.name} toothpaste`}
-                  width={320}
-                  height={1500}
+                <PackArt
+                  flavour={f}
+                  version="fluoride"
+                  alt={`FunSmile ${f.name} toothpaste pump`}
                   className="h-[290px] w-auto drop-shadow-[0_24px_24px_rgba(0,0,0,0.2)] sm:h-[400px] lg:h-[480px]"
                 />
               </motion.div>
@@ -89,11 +89,11 @@ export default function FlavourPicker() {
               </ul>
               <p className="mt-5 flex items-start gap-2 font-display font-semibold text-white/95 sm:mt-6">
                 <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0" />
-                Available with fluoride, or fluoride-free with nano‑HA
+                With 1450ppm fluoride, or fluoride free with nano-hydroxyapatite
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
                 <Link
-                  href={`/flavours/${f.slug}`}
+                  href={flavourPath("uk", f.slug)}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-lg font-semibold text-ink shadow-[0_6px_0_0_rgba(0,0,0,0.15)] transition hover:translate-y-1 hover:shadow-[0_2px_0_0_rgba(0,0,0,0.15)] active:scale-95"
                 >
                   Explore {f.short} <Icon name="arrow" className="h-5 w-5" />

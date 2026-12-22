@@ -5,38 +5,35 @@ import Stats from "@/components/sections/Stats";
 import FlavourPicker from "@/components/sections/FlavourPicker";
 import Formulas from "@/components/sections/Formulas";
 import NanoHA from "@/components/sections/NanoHA";
-import LabTested from "@/components/sections/LabTested";
 import Pump from "@/components/sections/Pump";
-import Faq, { faqs } from "@/components/sections/Faq";
-import Waitlist from "@/components/sections/Waitlist";
+import Faq from "@/components/sections/Faq";
+import WaitlistSection from "@/components/WaitlistSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { getContent } from "@/lib/content";
+import { homeMetadata } from "@/lib/page-meta";
+import { faqLd } from "@/lib/seo";
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
+// Metadata, hreflang and structured data for this page live in lib/ and content/uk/.
+// The sections below are presentation only, so the hero can be rebuilt without touching SEO.
+export const metadata = homeMetadata("uk");
 
 export default function Home() {
+  const home = getContent("uk").home;
   return (
     <>
-      <Hero />
+      <Hero copy={home} />
       <FlavourMarquee />
       <Range />
       <Stats />
       <div className="py-12 sm:py-24 lg:py-32">
         <FlavourPicker />
       </div>
-      <LabTested />
       <Formulas />
       <NanoHA />
       <Pump />
       <Faq />
-      <Waitlist />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <WaitlistSection market="uk" />
+      <JsonLd data={faqLd(home.faqs)} />
     </>
   );
 }
