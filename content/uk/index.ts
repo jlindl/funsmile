@@ -7,7 +7,8 @@ import { LAUNCH_YEAR, NET_QUANTITY, PUMP_VOLUME } from "@/lib/site";
  *
  * Claims rules (docs/seo/README.md): the only product claims allowed are "1450ppm fluoride",
  * "fluoride free with nano-hydroxyapatite", sugar free, SLS free and vegan.
- * Anything unknown is written as [PLACEHOLDER].
+ * Never print a placeholder on the site: leave unknown facts out until they are confirmed.
+ * Still unknown: price, full ingredients list, age and usage guidance, lab reports.
  */
 const m = "uk" as const;
 const flavourLinks = [
@@ -198,7 +199,7 @@ const content: MarketContent = {
         {
           h2: "What is in it, and what is not",
           bullets: ["Fluoride free", "3% nano-hydroxyapatite", "Sugar free", "SLS free", "Vegan"],
-          body: ["Full ingredients list: [PLACEHOLDER]"],
+          body: ["The full ingredients list will be published here before launch."],
         },
         {
           h2: "Three flavours, one pump",
@@ -223,7 +224,6 @@ const content: MarketContent = {
         ["Sugar free", "Yes"],
         ["SLS free", "Yes"],
         ["Vegan", "Yes"],
-        ["Price", "[PLACEHOLDER]"],
         ["Launch", String(LAUNCH_YEAR)],
       ],
       faqs: [
@@ -256,7 +256,7 @@ const content: MarketContent = {
         {
           h2: "What else is in it",
           bullets: ["1450ppm fluoride", "Sugar free", "SLS free", "Vegan"],
-          body: ["Full ingredients list: [PLACEHOLDER]"],
+          body: ["The full ingredients list will be published here before launch."],
         },
         {
           h2: "Pick your flavour",
@@ -278,7 +278,6 @@ const content: MarketContent = {
         ["Sugar free", "Yes"],
         ["SLS free", "Yes"],
         ["Vegan", "Yes"],
-        ["Price", "[PLACEHOLDER]"],
         ["Launch", String(LAUNCH_YEAR)],
       ],
       faqs: [
@@ -356,7 +355,7 @@ const content: MarketContent = {
         },
         {
           h2: "Age guidance",
-          body: ["[PLACEHOLDER] Age and usage guidance for each version will be added here before launch, exactly as it appears on the pack."],
+          body: ["Age and usage guidance for each version will be added here before launch, exactly as it appears on the pack."],
         },
         {
           h2: "A pump instead of a tube",
@@ -377,11 +376,9 @@ const content: MarketContent = {
       metaDescription: "Lab test reports for FunSmile toothpaste will be published here.",
       eyebrow: "Lab tests",
       h1: "Lab tests",
-      intro: "[PLACEHOLDER] Lab reports for each FunSmile version will be published on this page. Nothing has been published yet.",
-      sections: [
-        { h2: "Fluoride version (1450ppm fluoride)", body: ["Report: [PLACEHOLDER]", "Laboratory: [PLACEHOLDER]", "Date: [PLACEHOLDER]"] },
-        { h2: "Fluoride free version (3% nano-hydroxyapatite)", body: ["Report: [PLACEHOLDER]", "Laboratory: [PLACEHOLDER]", "Date: [PLACEHOLDER]"] },
-      ],
+      intro: "Lab reports for each FunSmile version will be published on this page. Nothing has been published yet.",
+      // Add one section per version (report, laboratory, date) when real reports exist.
+      sections: [],
     },
   },
   faq: {

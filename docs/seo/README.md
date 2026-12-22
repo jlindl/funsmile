@@ -52,7 +52,7 @@ Never:
 - whitening, anticavity or cavity wording, remineralising, enamel
 - "best", "only", "guaranteed"
 - "lab tested", "clinically proven", "dentist recommended" or similar, until real reports are published on the lab tests page
-- invented reviews, ratings, prices, dates or statistics. Unknowns are written as `[PLACEHOLDER]`.
+- invented reviews, ratings, prices, dates or statistics. Unknown facts are left off the page until confirmed, and the build check fails on any visible `[PLACEHOLDER]`.
 - en dashes or em dashes
 
 US only: `/us/` must never mention, show or link to the fluoride version. The word "fluoride" may appear on US pages only inside the phrase "fluoride free". "1450" and "ppm" are banned there outright. The pack photos that were in the repo all print "fluoride" on the tube, so US pages show a drawn pump instead until fluoride free renders exist.
@@ -135,7 +135,7 @@ To try it by hand: Actions, "SEO generate", Run workflow, pick a market. Or loca
 
 Site:
 
-- [ ] Fill every `[PLACEHOLDER]` (list below)
+- [ ] Add the facts still to confirm (list below)
 - [ ] Set `WAITLIST_WEBHOOK_URL` and send a test sign-up from `/` and from `/us/`
 - [ ] New pack renders in place
 - [ ] `npm run build && npm run check:seo` passes
@@ -162,9 +162,9 @@ Content engine:
 - [ ] Run "SEO generate" once by hand for each market and read the result
 - [ ] Set `PUBLISH_MODE` (`pr` or `auto`), then set `SEO_ENGINE` to `on`
 
-## Placeholders still in the site
+## Facts still to confirm (left off the site for now)
 
-| Placeholder | Where it shows |
+| Fact | Where it goes |
 | --- | --- |
 | Price (GBP and USD) | Flavour pages, fact tables |
 | Full ingredients list, per version | Hub pages and the UK fluoride page |

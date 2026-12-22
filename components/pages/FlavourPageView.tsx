@@ -88,7 +88,7 @@ export default function FlavourPageView({ market, flavour: f }: { market: Market
                 [labels.active, versions.map((v) => v.active).join(" / ")],
                 [labels.format, c.flavourPage.format],
                 [labels.net, NET_QUANTITY],
-                [labels.price, "[PLACEHOLDER]"],
+                // Add labels.price here once the price is confirmed.
                 [labels.launch, String(LAUNCH_YEAR)],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 py-2.5">

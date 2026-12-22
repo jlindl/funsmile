@@ -10,7 +10,7 @@ import { LAUNCH_YEAR, NET_QUANTITY, PUMP_VOLUME } from "@/lib/site";
  * `npm run check:claims` fails the build output if that rule is broken.
  *
  * Allowed product claims: "fluoride free with nano-hydroxyapatite", sugar free, SLS free, vegan.
- * Anything unknown is written as [PLACEHOLDER].
+ * Never print a placeholder on the site: leave unknown facts out until they are confirmed.
  */
 const m = "us" as const;
 const flavorLinks = [
@@ -181,7 +181,7 @@ const content: MarketContent = {
         {
           h2: "The rest of the label",
           bullets: ["Fluoride free", "Sugar free", "SLS free", "Vegan"],
-          body: ["Complete ingredient list: [PLACEHOLDER]"],
+          body: ["The complete ingredient list will be posted here before launch."],
         },
         {
           h2: "Flavors",
@@ -198,7 +198,6 @@ const content: MarketContent = {
         ["Sugar", "None"],
         ["SLS", "None"],
         ["Vegan", "Yes"],
-        ["Price", "[PLACEHOLDER]"],
         ["US launch", String(LAUNCH_YEAR)],
       ],
       faqs: [
@@ -260,7 +259,7 @@ const content: MarketContent = {
         },
         {
           h2: "Ages and directions",
-          body: ["[PLACEHOLDER] Age range and directions for use will be posted here before launch and will match the package."],
+          body: ["Age range and directions for use will be posted here before launch and will match the package."],
         },
         {
           h2: "Easy to pump",
@@ -281,8 +280,9 @@ const content: MarketContent = {
       metaDescription: "FunSmile lab test reports will be posted on this page.",
       eyebrow: "Lab tests",
       h1: "Lab tests",
-      intro: "[PLACEHOLDER] We will post lab reports for FunSmile here. No reports are available yet.",
-      sections: [{ h2: "Fluoride free with nano-hydroxyapatite", body: ["Report: [PLACEHOLDER]", "Lab: [PLACEHOLDER]", "Date: [PLACEHOLDER]"] }],
+      intro: "We will post lab reports for FunSmile here. No reports are available yet.",
+      // Add a section (report, lab, date) when a real report exists.
+      sections: [],
     },
   },
   faq: {

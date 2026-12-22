@@ -64,7 +64,9 @@ for (const [p, html] of pages) {
     if (!seen.has(key)) bad(p, `claims: ${v.why}: "${v.text}"`);
     seen.add(key);
   }
-  placeholders += (visible.match(/\[PLACEHOLDER\]/g) ?? []).length;
+  const found = (visible.match(/\[PLACEHOLDER\]/g) ?? []).length;
+  placeholders += found;
+  if (found) bad(p, "visible [PLACEHOLDER] text");
 
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) bad(p, `expected one <h1>, found ${(html.match(/<h1[\s>]/g) ?? []).length}`);
   if (!/<title>[^<]{10,}<\/title>/.test(head)) bad(p, "missing <title>");
