@@ -2,7 +2,7 @@
 
 Twenty topics per market, in publishing order. The content engine reads the same list from `content/blog/plan.json`: change the order or the topics there, then update this file to match.
 
-Nothing here is published yet. The engine ships switched off (see README.md). When it is on it writes at most one post a week per market, and it pauses when Google shows fewer than 7 in 10 of the recent posts.
+UK topic 1 was published on 22 December 2026. The engine ships switched off (see README.md). When it is on it writes at most one post a week per market, and it pauses when Google shows fewer than 7 in 10 of the recent posts.
 
 Rules for every post: the claims rules in README.md apply in full. Posts explain, describe and help people choose. They make no health or performance claims and send suitability questions to a dentist. The two markets never share text: each list was written for its own market and each post is written fresh.
 

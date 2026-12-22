@@ -195,6 +195,7 @@ const content: MarketContent = {
             "Hydroxyapatite is a calcium phosphate mineral. Nano-hydroxyapatite is the same mineral made in very fine particles, which is why you will also see it written as nano-HA or n-HAp on ingredient lists.",
             "FunSmile fluoride free toothpaste contains 3% nano-hydroxyapatite. That figure is the concentration in the finished toothpaste.",
           ],
+          links: [{ href: "/blog/what-is-nano-hydroxyapatite-toothpaste", label: "Read the full guide to nano-hydroxyapatite" }],
         },
         {
           h2: "What is in it, and what is not",
