@@ -5,7 +5,7 @@ import { flavourBases } from "@/lib/products";
 import { blogPostPath, flavourAlternates, flavourPath, hasPage, pageAlternates, pagePath, type PageKey } from "@/lib/routes";
 import { abs, LAB_REPORTS_READY } from "@/lib/site";
 
-const STATIC_KEYS: PageKey[] = ["home", "hub", "fluoride", "adults", "kids", "faq"];
+const STATIC_KEYS: PageKey[] = ["home", "hub", "fluoride", "adults", "nonMint", "kids", "faq"];
 
 /**
  * Every indexable URL of one market, with its hreflang set where one exists.

@@ -17,8 +17,8 @@ Priority: 1 = build the page around it, 2 = cover it on the page, 3 = mention na
 | fruity toothpaste for adults | Commercial | `/flavoured-toothpaste-for-adults` | 2 | n/a | Google autosuggest |
 | non mint toothpaste for adults | Commercial | `/flavoured-toothpaste-for-adults` | 1 | >100 | Google autosuggest |
 | non mint toothpaste for adults uk | Commercial | `/blog/toothpaste-for-people-who-hate-mint` | 2 | n/a | Google autosuggest |
-| toothpaste without mint | Commercial | `/flavoured-toothpaste-for-adults` | 2 | <100 | Google autosuggest |
-| toothpaste without mint uk | Commercial | `/flavoured-toothpaste-for-adults` | 2 | n/a | Google autosuggest |
+| toothpaste without mint | Commercial | `/non-mint-toothpaste` | 2 | <100 | Google autosuggest |
+| toothpaste without mint uk | Commercial | `/non-mint-toothpaste` | 2 | n/a | Google autosuggest |
 | mild flavoured toothpaste for adults | Commercial | `/flavoured-toothpaste-for-adults` | 3 | n/a | Google autosuggest |
 | is there fruit flavored toothpaste for adults | Informational | `/blog/fruit-flavoured-toothpaste-for-adults` | 2 | n/a | Google autosuggest |
 | flavoured toothpaste for kids | Commercial | `/kids-flavoured-toothpaste` | 1 | <100 | Google autosuggest |
@@ -33,7 +33,7 @@ Priority: 1 = build the page around it, 2 = cover it on the page, 3 = mention na
 | hydroxyapatite toothpaste for kids | Commercial | `/fluoride-free-toothpaste` | 3 | n/a | Google autosuggest |
 | hydroxyapatite toothpaste vs fluoride | Informational | `/blog/fluoride-or-fluoride-free-toothpaste` | 2 | n/a | Google autosuggest |
 | flavoured toothpaste with fluoride | Commercial | `/fluoride-toothpaste` | 1 | n/a | Google autosuggest |
-| non mint toothpaste with fluoride for adults | Commercial | `/fluoride-toothpaste` | 1 | n/a | Google autosuggest |
+| non mint toothpaste with fluoride for adults | Commercial | `/non-mint-toothpaste` | 1 | n/a | Google autosuggest |
 | 1450ppm fluoride toothpaste | Commercial | `/fluoride-toothpaste` | 2 | <100 | Google autosuggest |
 | 1450 ppm fluoride toothpaste brands uk | Commercial | `/fluoride-toothpaste` | 3 | n/a | Google autosuggest |
 | 1450 ppm fluoride toothpaste meaning | Informational | `/blog/what-does-1450ppm-fluoride-mean` | 2 | n/a | Google autosuggest |
@@ -59,7 +59,7 @@ Priority: 1 = build the page around it, 2 = cover it on the page, 3 = mention na
 | toothpaste in hand luggage easyjet | Informational | `/blog/toothpaste-in-hand-luggage` | 3 | n/a | Google autosuggest |
 | hydroxyapatite toothpaste | Commercial | `/fluoride-free-toothpaste` | 1 | >10,000 | Ahrefs free, Google autosuggest |
 | fluoride free toothpaste | Commercial | `/fluoride-free-toothpaste` | 1 | >1,000 | Ahrefs free, Google autosuggest |
-| non mint toothpaste | Commercial | `/flavoured-toothpaste-for-adults` | 1 | >100 | Ahrefs free, Google autosuggest |
+| non mint toothpaste | Commercial | `/non-mint-toothpaste` | 1 | >100 | Ahrefs free, Google autosuggest |
 | strawberry toothpaste | Commercial | `/flavours/strawberry-smile` | 1 | >100 | Ahrefs free, Google autosuggest |
 | sls free toothpaste | Informational | `/blog/what-is-sls-in-toothpaste` | 2 | >1,000 | Ahrefs free, Google autosuggest |
 | vegan toothpaste | Informational | `/blog/is-toothpaste-vegan` | 2 | >100 | Ahrefs free, Google autosuggest |
@@ -73,12 +73,12 @@ Priority: 1 = build the page around it, 2 = cover it on the page, 3 = mention na
 ## What the research says
 
 - Hydroxyapatite demand is far bigger than flavour demand: "hydroxyapatite toothpaste" is in the over 10,000 band, "flavoured toothpaste" in the over 100 band. The fluoride free hub and the blog carry the traffic.
-- "Non mint toothpaste" is as big as "flavoured toothpaste" and has no page of its own. It is mapped to the adults page for now.
+- "Non mint toothpaste" is as big as "flavoured toothpaste" and has its own page, `/non-mint-toothpaste` (added 22 December 2026).
 - Flavour searches are "strawberry toothpaste" and "watermelon toothpaste", not product names. Blue raspberry is the smallest and mostly attached to another brand.
 - Every 1450ppm phrase is small. The fluoride page is better served by "flavoured toothpaste with fluoride" and "non mint toothpaste with fluoride".
 - Nobody searches for FunSmile yet.
 
-Worth deciding after launch data: a dedicated `/hydroxyapatite-toothpaste` page for the UK, and a `/non-mint-toothpaste` page per market.
+Worth deciding after launch data: a dedicated `/hydroxyapatite-toothpaste` page for the UK. Held back on purpose, because `/fluoride-free-toothpaste` and the nano-hydroxyapatite post already target the phrase and a third page would compete with them.
 
 ## Left out on purpose
 

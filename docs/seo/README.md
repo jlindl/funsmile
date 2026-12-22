@@ -21,7 +21,7 @@ One domain, one subfolder per country. No IP redirects.
 | US | `/us/` | en-US | USD | Fluoride free with nano-hydroxyapatite only |
 
 - Every page has a self canonical on `https://funsmilelab.com` (no www).
-- hreflang (`en-GB`, `en-US`, `x-default` pointing at the UK page) is only added where a true matching page exists in both markets: home, the fluoride free hub, adults, kids, FAQ and the three flavour pages. The UK fluoride page, lab tests and blog posts have none.
+- hreflang (`en-GB`, `en-US`, `x-default` pointing at the UK page) is only added where a true matching page exists in both markets: home, the fluoride free hub, adults, non-mint, kids, FAQ and the three flavour pages. The UK fluoride page, lab tests and blog posts have none.
 - A visitor on the wrong market sees a small banner they can close ("Looks like you are in the United States. Go to the US site"). It reads the country from Vercel's `x-vercel-ip-country` header through `/api/geo`, runs in the browser only, and never redirects. Search engines do not see it.
 - The US pages have no link to the UK site in their HTML. The banner and hreflang are the only connection.
 
@@ -70,8 +70,9 @@ Set these in Vercel (Project, Settings, Environment Variables). Nothing secret i
 
 | Variable | What it does | Needed |
 | --- | --- | --- |
-| `WAITLIST_WEBHOOK_URL` | Where launch list sign-ups are sent as JSON (`email`, `flavour`, `market`, `page`, `at`) | Yes, see below |
-| `NEXT_PUBLIC_GA_ID` | GA4 measurement ID. GA loads only after the visitor accepts analytics cookies | At launch |
+| `WAITLIST_WEBHOOK_URL` | Where launch list sign-ups are sent as JSON. Jakzwite HQ since 22 December 2026 (Funsmile > Launch list) | Set |
+| `WAITLIST_WEBHOOK_SECRET` | Bearer token sent with each sign-up. Same value as `WAITLIST_SECRET` on the jakzwite-hq project | Set |
+| `NEXT_PUBLIC_GA_ID` | GA4 measurement ID. GA loads only after the visitor accepts analytics cookies. A sign-up sends `generate_lead` | Set |
 | `GOOGLE_SITE_VERIFICATION` | Search Console meta tag value | Only for the /us/ URL-prefix property |
 | `BING_SITE_VERIFICATION` | Bing Webmaster meta tag value | At launch |
 | `INDEXNOW_KEY` | 32 hex characters. Served at `/<key>.txt` | At launch |
@@ -89,7 +90,7 @@ Vercel Analytics is in the layout and needs no variable. Turn it on in the Verce
 
 ## What the audit found
 
-- **Launch list sign-ups were not being saved.** `app/api/waitlist/route.ts` only wrote each email to the server log. It now validates the email, records the market (`uk` or `us`), flavour and page, and posts the entry to `WAITLIST_WEBHOOK_URL`. Until that variable is set, entries still only reach the Vercel function log.
+- **Launch list sign-ups were not being saved.** `app/api/waitlist/route.ts` only wrote each email to the server log. It now validates the email, records the market (`uk` or `us`), flavour and page, and posts the entry to `WAITLIST_WEBHOOK_URL`. On the live site a sign-up that cannot be saved shows an error instead of being lost.
 - No sitemap, robots file, canonicals, structured data or per-page metadata existed. All added.
 - The site was a single client-rendered page with no US version. Now 21 server-rendered pages across two markets.
 - Flavour names were out of date ("Watermelon Fresh", "Cotton Candy"). Now Blue Raspberry, Strawberry Smile, Watermelon Wave. Old URLs redirect.
@@ -136,7 +137,7 @@ To try it by hand: Actions, "SEO generate", Run workflow, pick a market. Or loca
 Site:
 
 - [ ] Add the facts still to confirm (list below)
-- [ ] Set `WAITLIST_WEBHOOK_URL` and send a test sign-up from `/` and from `/us/`
+- [x] Set `WAITLIST_WEBHOOK_URL` and send a test sign-up from `/` and from `/us/`
 - [ ] New pack renders in place
 - [ ] `npm run build && npm run check:seo` passes
 
@@ -151,9 +152,9 @@ Search engines:
 
 Tracking:
 
-- [ ] GA4: create the property under the "Jack Lindley Businesses" account, set `NEXT_PUBLIC_GA_ID`
-- [ ] Turn on Vercel Analytics for the project
-- [ ] Connect the site to Jakzwite HQ
+- [x] GA4: create the property under the "Jack Lindley Businesses" account, set `NEXT_PUBLIC_GA_ID`
+- [x] Turn on Vercel Analytics for the project
+- [x] Connect the site to Jakzwite HQ
 - [ ] Add FunSmile to the SEO Command Centre weekly check
 
 Content engine:

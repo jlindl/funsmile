@@ -60,6 +60,7 @@ const content: MarketContent = {
   footerLearn: [
     { key: "hub", label: "Hydroxyapatite toothpaste" },
     { key: "adults", label: "Flavored toothpaste for adults" },
+    { key: "nonMint", label: "Toothpaste without mint" },
     { key: "kids", label: "Fluoride free toothpaste for kids" },
     { key: "faq", label: "FAQ" },
   ],
@@ -173,6 +174,7 @@ const content: MarketContent = {
           body: [
             "Hydroxyapatite is a mineral made of calcium and phosphate. The \"nano\" in nano-hydroxyapatite describes particle size: the mineral is produced as extremely small particles. On a label you might see it shortened to nano-HAp or n-HA.",
           ],
+          links: [{ href: "/us/blog/what-is-hydroxyapatite-toothpaste", label: "Hydroxyapatite toothpaste: the longer read" }],
         },
         {
           h2: "How much is in FunSmile?",
@@ -222,7 +224,7 @@ const content: MarketContent = {
           body: [
             "Taste is one of the few things about brushing you get to choose. If mint feels harsh, or you are simply tired of it, a fruit flavor is a perfectly grown-up decision.",
           ],
-          links: flavorLinks,
+          links: [...flavorLinks, { href: pagePath(m, "nonMint"), label: "Shopping for toothpaste without mint" }],
         },
         {
           h2: "What the formula looks like",
@@ -238,6 +240,43 @@ const content: MarketContent = {
         { q: "Is flavored toothpaste OK for adults?", a: "FunSmile is made for all ages, adults included." },
         { q: "Is FunSmile fluoride free?", a: "Yes. Every flavor is fluoride free with nano-hydroxyapatite." },
         { q: "Does it have sugar in it?", a: "No. FunSmile is sugar free. It is also SLS free and vegan." },
+      ],
+    },
+    nonMint: {
+      metaTitle: "Non-Mint Toothpaste: Fruit Flavors, Fluoride Free",
+      metaDescription: `Want toothpaste without the mint flavor? See what to read on the package, then meet FunSmile: blue raspberry, strawberry and watermelon, all fluoride free.`,
+      eyebrow: "Non-mint",
+      h1: "Non-mint toothpaste that tastes like fruit",
+      intro: "Most of the toothpaste aisle is one flavor. FunSmile is for everybody who would rather skip it.",
+      sections: [
+        {
+          h2: "Flavors you can get besides mint",
+          body: [
+            "Fruit flavors are the easiest to find, with berry, watermelon and orange showing up most. Beyond those there is cinnamon, bubblegum, licorice and toothpaste with no flavor at all.",
+            "Cinnamon is worth a caution if you are avoiding mint because it feels hot. It can feel just as strong.",
+          ],
+        },
+        {
+          h2: "When \"no mint\" is not so simple",
+          body: [
+            "A picture of a strawberry does not always mean a strawberry-only taste. Mint is sometimes blended in behind another flavor. Peppermint oil, spearmint oil and menthol are the words to scan for, although an ingredient list may just say \"flavor\" and leave it there. When it does, email the brand.",
+          ],
+        },
+        {
+          h2: "What FunSmile tastes like",
+          bullets: ["Blue Raspberry: tart, then sweet", "Strawberry Smile: soft and mellow", "Watermelon Wave: light and juicy"],
+          links: flavorLinks,
+        },
+        {
+          h2: "And the formula behind it",
+          body: ["All three are fluoride free with nano-hydroxyapatite. They are also sugar free, SLS free and vegan, so choosing between them comes down to taste."],
+          links: [{ href: pagePath(m, "hub"), label: "See our hydroxyapatite toothpaste" }],
+        },
+      ],
+      faqs: [
+        { q: "What can I use if I hate mint toothpaste?", a: `Look for a fruit, cinnamon or unflavored toothpaste. FunSmile arrives in ${LAUNCH_YEAR} with three fruit flavors: Blue Raspberry, Strawberry Smile and Watermelon Wave.` },
+        { q: "Are there non-mint toothpastes for grown-ups?", a: "Yes. FunSmile is flavored toothpaste for all ages, so adults do not have to borrow from the kids' shelf." },
+        { q: "Is FunSmile non-mint toothpaste fluoride free?", a: "Yes, every flavor is fluoride free with nano-hydroxyapatite." },
       ],
     },
     kids: {

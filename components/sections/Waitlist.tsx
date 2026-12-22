@@ -5,6 +5,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import Bubbles from "@/components/ui/Bubbles";
 import Icon from "@/components/ui/Icon";
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 type Status = "idle" | "sending" | "done" | "error";
 
 export type WaitlistProps = {
@@ -40,6 +46,8 @@ export default function Waitlist({ market, flavours, copy }: WaitlistProps) {
         body: JSON.stringify({ email, flavour, market, page: window.location.pathname }),
       });
       setStatus(res.ok ? "done" : "error");
+      // Counted in GA4 only when the visitor accepted cookies (gtag is not on the page otherwise). No email is sent.
+      if (res.ok) window.gtag?.("event", "generate_lead", { market, flavour: flavour ?? "none" });
     } catch {
       setStatus("error");
     }

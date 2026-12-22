@@ -2,7 +2,7 @@ import { abs } from "@/lib/site";
 import { DEFAULT_MARKET, marketIds, markets, type MarketId } from "@/lib/markets";
 
 /** Every page type on the site. A market only has the keys listed for it in `paths`. */
-export type PageKey = "home" | "hub" | "fluoride" | "adults" | "kids" | "faq" | "labTests" | "blog";
+export type PageKey = "home" | "hub" | "fluoride" | "adults" | "nonMint" | "kids" | "faq" | "labTests" | "blog";
 
 /** Path of each page inside its market, without the market prefix. Slugs are chosen per market from its keyword map. */
 const paths: Record<MarketId, Partial<Record<PageKey, string>>> = {
@@ -11,6 +11,7 @@ const paths: Record<MarketId, Partial<Record<PageKey, string>>> = {
     hub: "/fluoride-free-toothpaste",
     fluoride: "/fluoride-toothpaste",
     adults: "/flavoured-toothpaste-for-adults",
+    nonMint: "/non-mint-toothpaste",
     kids: "/kids-flavoured-toothpaste",
     faq: "/faq",
     labTests: "/lab-tests",
@@ -20,6 +21,7 @@ const paths: Record<MarketId, Partial<Record<PageKey, string>>> = {
     home: "/",
     hub: "/hydroxyapatite-toothpaste",
     adults: "/flavored-toothpaste-for-adults",
+    nonMint: "/non-mint-toothpaste",
     kids: "/kids-fluoride-free-toothpaste",
     faq: "/faq",
     labTests: "/lab-tests",
@@ -34,7 +36,7 @@ const flavourBase: Record<MarketId, string> = { uk: "/flavours", us: "/flavors" 
  * Pages that are true equivalents across markets and so get reciprocal hreflang.
  * Not listed on purpose: fluoride (UK only), labTests (noindex), blog (each market has its own posts).
  */
-const HREFLANG_KEYS: PageKey[] = ["home", "hub", "adults", "kids", "faq"];
+const HREFLANG_KEYS: PageKey[] = ["home", "hub", "adults", "nonMint", "kids", "faq"];
 
 const withBase = (market: MarketId, path: string) => {
   const base = markets[market].basePath;

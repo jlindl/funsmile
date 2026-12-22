@@ -117,7 +117,7 @@ export type MarketContent = {
     format: string;
     moreTitle: string;
   };
-  pages: Partial<Record<"hub" | "fluoride" | "adults" | "kids" | "labTests", ShellPage>>;
+  pages: Partial<Record<"hub" | "fluoride" | "adults" | "nonMint" | "kids" | "labTests", ShellPage>>;
   faq: { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; intro: string; groups: { title: string; items: Faq[] }[] };
   blog: { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; intro: string; empty: string; readMore: string; published: string; updated: string; backToBlog: string };
 };

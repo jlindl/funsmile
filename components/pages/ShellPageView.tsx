@@ -8,7 +8,7 @@ import type { MarketId } from "@/lib/markets";
 import { hasPage, pagePath, type PageKey } from "@/lib/routes";
 import { faqLd } from "@/lib/seo";
 
-const RELATED: PageKey[] = ["hub", "fluoride", "adults", "kids", "faq"];
+const RELATED: PageKey[] = ["hub", "fluoride", "adults", "nonMint", "kids", "faq"];
 
 /** Renders a lean content page from a market's content file. All copy is server-rendered HTML. */
 export default function ShellPageView({ market, pageKey, page }: { market: MarketId; pageKey: PageKey; page: ShellPage }) {

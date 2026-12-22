@@ -16,7 +16,7 @@ The US site sells the fluoride free product only, so every target below is a phr
 | fun flavored toothpaste for adults | Commercial | `/us/flavored-toothpaste-for-adults` | 2 | n/a | Google autosuggest |
 | mild flavored toothpaste for adults | Commercial | `/us/flavored-toothpaste-for-adults` | 3 | n/a | Google autosuggest |
 | non mint toothpaste for adults | Commercial | `/us/flavored-toothpaste-for-adults` | 1 | n/a | Google autosuggest |
-| toothpaste without mint | Commercial | `/us/flavored-toothpaste-for-adults` | 2 | >100 | Google autosuggest |
+| toothpaste without mint | Commercial | `/us/non-mint-toothpaste` | 2 | >100 | Google autosuggest |
 | toothpaste without mint flavor | Commercial | `/us/blog/non-mint-toothpaste-flavors` | 2 | n/a | Google autosuggest |
 | toothpaste without mint or menthol | Commercial | `/us/blog/non-mint-toothpaste-flavors` | 3 | n/a | Google autosuggest |
 | toothpaste for adults who hate mint | Commercial | `/us/blog/toothpaste-for-adults-who-hate-mint` | 1 | n/a | Google autosuggest |
@@ -54,7 +54,7 @@ The US site sells the fluoride free product only, so every target below is a phr
 | tsa toothpaste size | Informational | `/us/blog/tsa-toothpaste-carry-on-size` | 1 | n/a | Google autosuggest |
 | tsa toothpaste carry on | Informational | `/us/blog/tsa-toothpaste-carry-on-size` | 2 | n/a | Google autosuggest |
 | tsa toothpaste size limit | Informational | `/us/blog/tsa-toothpaste-carry-on-size` | 2 | n/a | Google autosuggest |
-| non mint toothpaste | Commercial | `/us/flavored-toothpaste-for-adults` | 1 | >100 | Ahrefs free, Google autosuggest |
+| non mint toothpaste | Commercial | `/us/non-mint-toothpaste` | 1 | >100 | Ahrefs free, Google autosuggest |
 | strawberry toothpaste | Commercial | `/us/flavors/strawberry-smile` | 1 | >100 | Ahrefs free, Google autosuggest |
 | what is hydroxyapatite toothpaste | Informational | `/us/blog/what-is-hydroxyapatite-toothpaste` | 1 | n/a | Google autosuggest, People Also Ask |
 | what is nano hydroxyapatite vs hydroxyapatite | Informational | `/us/blog/nano-hydroxyapatite-vs-hydroxyapatite` | 2 | n/a | Google autosuggest, People Also Ask |
@@ -67,12 +67,10 @@ The US site sells the fluoride free product only, so every target below is a phr
 ## What the research says
 
 - Hydroxyapatite and fluoride free terms are in the over 10,000 band. "Flavored toothpaste" is in the over 100 band. The hub page and the blog carry the traffic.
-- "Non mint toothpaste" and "toothpaste without mint" are as big as "flavored toothpaste" and have no page of their own. They are mapped to the adults page for now.
+- "Non mint toothpaste" and "toothpaste without mint" are as big as "flavored toothpaste" and have their own page, `/us/non-mint-toothpaste` (added December 22, 2026).
 - Flavor searches are "strawberry toothpaste" and "watermelon toothpaste", not product names. Blue raspberry is the smallest and mostly attached to another brand.
 - The research ran from a UK connection, so treat the US autosuggest rows as weaker evidence than the UK ones.
 - Nobody searches for FunSmile yet.
-
-Worth deciding after launch data: a `/us/non-mint-toothpaste` page.
 
 ## Left out on purpose
 

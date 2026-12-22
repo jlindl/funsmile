@@ -60,6 +60,7 @@ const content: MarketContent = {
     { key: "hub", label: "Fluoride free with nano-hydroxyapatite" },
     { key: "fluoride", label: "1450ppm fluoride toothpaste" },
     { key: "adults", label: "Flavoured toothpaste for adults" },
+    { key: "nonMint", label: "Non-mint toothpaste" },
     { key: "kids", label: "Flavoured toothpaste for kids" },
     { key: "faq", label: "FAQ" },
   ],
@@ -78,7 +79,7 @@ const content: MarketContent = {
   home: {
     metaTitle: "FunSmile | Flavoured Toothpaste in a Pump, Launching 2027",
     metaDescription: `Flavoured toothpaste in a ${PUMP_VOLUME} pump: Blue Raspberry, Strawberry Smile and Watermelon Wave. With 1450ppm fluoride, or fluoride free with nano-hydroxyapatite.`,
-    eyebrow: `Brand new · Launching ${LAUNCH_YEAR}`,
+    eyebrow: `Flavoured toothpaste · Launching ${LAUNCH_YEAR}`,
     h1: "Brushing just got delicious!",
     intro:
       "Meet Blue Raspberry, Strawberry Smile and Watermelon Wave. Seriously tasty flavoured toothpaste with 1450ppm fluoride, or fluoride free with nano-hydroxyapatite. Sugar free, SLS free and vegan.",
@@ -303,6 +304,7 @@ const content: MarketContent = {
           body: [
             "Some people simply do not get on with mint. Others want something that makes two minutes at the sink feel less like a chore. Flavour is a personal thing, and there is no rule that says fruit flavours are only for children.",
           ],
+          links: [{ href: pagePath(m, "nonMint"), label: "Our guide to non-mint toothpaste" }],
         },
         {
           h2: "Two versions to choose from",
@@ -330,6 +332,49 @@ const content: MarketContent = {
           a: "You choose. One version contains 1450ppm fluoride. The other is fluoride free with nano-hydroxyapatite.",
         },
         { q: "Is FunSmile sugar free?", a: "Yes. Every flavour and both versions are sugar free. They are also SLS free and vegan." },
+      ],
+    },
+    nonMint: {
+      metaTitle: "Non-Mint Toothpaste in Three Fruit Flavours",
+      metaDescription: `Looking for a non-mint toothpaste? What to check on the label, and how FunSmile does it: Blue Raspberry, Strawberry Smile and Watermelon Wave in a ${PUMP_VOLUME} pump.`,
+      eyebrow: "Non-mint",
+      h1: "Non-mint toothpaste, for people who are done with mint",
+      intro: "If mint feels too strong, too cold or just boring, you can pick another flavour. Here is what to look for on the shelf, and what we are making instead.",
+      sections: [
+        {
+          h2: "What counts as a non-mint toothpaste?",
+          body: [
+            "It is a toothpaste where the main flavour is something other than peppermint or spearmint. Fruit is the usual alternative, and you will also find cinnamon, aniseed, plain and unflavoured pastes.",
+            "Non-mint describes the taste, nothing more. Two non-mint toothpastes can be completely different underneath, so the rest of the label still matters.",
+          ],
+        },
+        {
+          h2: "How to check a toothpaste before you buy it",
+          body: [
+            "The name on the front is not the whole story. Some fruit toothpastes are a fruit and mint mix, and some use a cooling ingredient that feels like mint even when it does not taste like it.",
+          ],
+          bullets: ["Read the full flavour name", "Look for menthol or mint oils", "Check for fluoride, and how much", "Check the age guidance"],
+        },
+        {
+          h2: "Three flavours, and none of them are mint",
+          body: [`FunSmile comes in Blue Raspberry, Strawberry Smile and Watermelon Wave, each in a ${PUMP_VOLUME} pump. Blue Raspberry is the tangy one, Strawberry is soft and sweet, and Watermelon is light and summery.`],
+          links: flavourLinks,
+        },
+        {
+          h2: "Non-mint toothpaste with fluoride, or without",
+          body: [
+            "Changing the flavour does not have to change anything else. In the UK every FunSmile flavour comes with 1450ppm fluoride, or fluoride free with nano-hydroxyapatite. Your dentist can help you decide between them.",
+          ],
+          links: [
+            { href: pagePath(m, "fluoride"), label: "Flavoured toothpaste with fluoride" },
+            { href: pagePath(m, "hub"), label: "Flavoured toothpaste without fluoride" },
+          ],
+        },
+      ],
+      faqs: [
+        { q: "Can you get toothpaste that is not mint?", a: `Yes. Fruit flavours are the most common alternative. FunSmile launches in ${LAUNCH_YEAR} in Blue Raspberry, Strawberry Smile and Watermelon Wave.` },
+        { q: "Does non-mint toothpaste come with fluoride?", a: "Some do and some do not, so check the pack. FunSmile comes both ways in the UK: with 1450ppm fluoride, or fluoride free with nano-hydroxyapatite." },
+        { q: "Is non-mint toothpaste only for children?", a: "No. Plenty of children's toothpaste is fruit flavoured, but adults can choose a fruit flavour too. Check that the pack is meant for your age group." },
       ],
     },
     kids: {
