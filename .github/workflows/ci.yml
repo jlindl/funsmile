@@ -27,5 +27,5 @@ jobs:
         run: npm run build
         env:
           VERCEL_ENV: production
-      - name: SEO check (built HTML: claims, canonicals, hreflang, JSON-LD, sitemaps)
+      - name: "SEO check (built HTML: claims, canonicals, hreflang, JSON-LD, sitemaps)"
         run: npm run check:seo
