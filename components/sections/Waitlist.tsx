@@ -28,10 +28,21 @@ export type WaitlistProps = {
     doneTitle: string;
     doneBody: string;
     error: string;
+    consent: string;
+    share?: string;
+    shareCopied?: string;
   };
 };
 
-export default function Waitlist({ market, flavours, copy }: WaitlistProps) {
+/** Page the visitor signed up on, plus where they came from (?src=tiktok or ?utm_source=tiktok). */
+function pageWithSource() {
+  const q = new URLSearchParams(window.location.search);
+  const src = (q.get("src") ?? q.get("utm_source") ?? "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+  return window.location.pathname + (src ? `?src=${src}` : "");
+}
+
+/** The sign-up form itself. Used by the section below and by the /waitlist page. */
+export function WaitlistForm({ market, flavours, copy, className = "mt-10", shareUrl }: WaitlistProps & { className?: string; shareUrl?: string }) {
   const [email, setEmail] = useState("");
   const [flavour, setFlavour] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -43,7 +54,7 @@ export default function Waitlist({ market, flavours, copy }: WaitlistProps) {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, flavour, market, page: window.location.pathname }),
+        body: JSON.stringify({ email, flavour, market, page: pageWithSource() }),
       });
       setStatus(res.ok ? "done" : "error");
       // Counted in GA4 only when the visitor accepted cookies (gtag is not on the page otherwise). No email is sent.
@@ -53,6 +64,79 @@ export default function Waitlist({ market, flavours, copy }: WaitlistProps) {
     }
   };
 
+  return status === "done" ? (
+    <motion.div
+      role="status"
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 240, damping: 14 }}
+      className={`${className} flex flex-wrap items-center gap-4 rounded-[2rem] bg-white p-6 text-ink`}
+    >
+      <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-candy text-white">
+        <Icon name="smile" className="h-8 w-8" />
+        <BubbleBurst />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-2xl font-semibold">{copy.doneTitle}</p>
+        <p className="mt-1 text-ink-muted">{copy.doneBody}</p>
+      </div>
+      {shareUrl && copy.share && <ShareButton url={shareUrl} label={copy.share} copied={copy.shareCopied ?? copy.share} />}
+    </motion.div>
+  ) : (
+    <form onSubmit={submit} className={className}>
+      <input type="hidden" name="market" value={market} />
+      <fieldset>
+        <legend className="font-display text-lg font-semibold">{copy.legend}</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {flavours.map((f) => {
+            const on = flavour === f.slug;
+            return (
+              <button
+                type="button"
+                key={f.slug}
+                aria-pressed={on}
+                onClick={() => setFlavour(on ? null : f.slug)}
+                className={`flex min-h-11 items-center gap-2 rounded-full py-1.5 pl-2 pr-4 font-display font-semibold transition ${on ? "bg-white text-ink" : "bg-white/20 text-white ring-1 ring-white/50 hover:bg-white/30"}`}
+              >
+                <span className="h-5 w-5 rounded-full ring-2 ring-white" style={{ background: f.colour }} aria-hidden />
+                {f.short}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+      <div className="mt-6 flex flex-col gap-3 rounded-[2rem] bg-white p-2 shadow-[0_10px_30px_-10px_rgba(30,27,75,0.4)] sm:flex-row">
+        <label htmlFor="waitlist-email" className="sr-only">{copy.emailLabel}</label>
+        <input
+          id="waitlist-email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="min-w-0 flex-1 rounded-full bg-transparent px-5 py-3.5 text-lg text-ink placeholder:text-ink-muted/70 focus:outline-none"
+        />
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="rounded-full bg-candy px-7 py-3.5 font-display text-lg font-semibold text-white shadow-[0_5px_0_0_var(--color-candy-deep)] transition hover:translate-y-1 hover:shadow-[0_1px_0_0_var(--color-candy-deep)] disabled:opacity-60"
+        >
+          {status === "sending" ? copy.sending : copy.button}
+        </button>
+      </div>
+      <p className="mt-3 px-2 text-sm text-white">{copy.consent}</p>
+      {status === "error" && (
+        <p role="alert" className="mt-3 font-semibold">
+          {copy.error}
+        </p>
+      )}
+    </form>
+  );
+}
+
+export default function Waitlist(props: WaitlistProps) {
+  const { copy } = props;
   return (
     <section id="waitlist" className="scroll-mt-28 px-3 py-12 sm:px-5 sm:py-24">
       <div className="relative mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] bg-gradient-to-br from-candy via-[#b94dd6] to-sky px-5 py-12 sm:rounded-[3rem] sm:px-12 sm:py-24">
@@ -66,76 +150,29 @@ export default function Waitlist({ market, flavours, copy }: WaitlistProps) {
           <h2 className="mt-4 font-display text-[2.6rem] font-semibold leading-[0.98] tracking-tight sm:text-6xl">{copy.title}</h2>
           <p className="mt-5 text-lg text-white/90">{copy.sub}</p>
 
-          {status === "done" ? (
-            <motion.div
-              role="status"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ type: "spring", stiffness: 240, damping: 14 }}
-              className="mt-10 flex items-center gap-4 rounded-[2rem] bg-white p-6 text-ink"
-            >
-              <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-candy text-white">
-                <Icon name="smile" className="h-8 w-8" />
-                <BubbleBurst />
-              </span>
-              <div>
-                <p className="font-display text-2xl font-semibold">{copy.doneTitle}</p>
-                <p className="mt-1 text-ink-muted">{copy.doneBody}</p>
-              </div>
-            </motion.div>
-          ) : (
-            <form onSubmit={submit} className="mt-10">
-              <input type="hidden" name="market" value={market} />
-              <fieldset>
-                <legend className="font-display text-lg font-semibold">{copy.legend}</legend>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {flavours.map((f) => {
-                    const on = flavour === f.slug;
-                    return (
-                      <button
-                        type="button"
-                        key={f.slug}
-                        aria-pressed={on}
-                        onClick={() => setFlavour(on ? null : f.slug)}
-                        className={`flex min-h-11 items-center gap-2 rounded-full py-1.5 pl-2 pr-4 font-display font-semibold transition ${on ? "bg-white text-ink" : "bg-white/20 text-white ring-1 ring-white/50 hover:bg-white/30"}`}
-                      >
-                        <span className="h-5 w-5 rounded-full ring-2 ring-white" style={{ background: f.colour }} aria-hidden />
-                        {f.short}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-              <div className="mt-6 flex flex-col gap-3 rounded-[2rem] bg-white p-2 shadow-[0_10px_30px_-10px_rgba(30,27,75,0.4)] sm:flex-row">
-                <label htmlFor="waitlist-email" className="sr-only">{copy.emailLabel}</label>
-                <input
-                  id="waitlist-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="min-w-0 flex-1 rounded-full bg-transparent px-5 py-3.5 text-lg text-ink placeholder:text-ink-muted/70 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="rounded-full bg-candy px-7 py-3.5 font-display text-lg font-semibold text-white shadow-[0_5px_0_0_var(--color-candy-deep)] transition hover:translate-y-1 hover:shadow-[0_1px_0_0_var(--color-candy-deep)] disabled:opacity-60"
-                >
-                  {status === "sending" ? copy.sending : copy.button}
-                </button>
-              </div>
-              {status === "error" && (
-                <p role="alert" className="mt-3 font-semibold">
-                  {copy.error}
-                </p>
-              )}
-            </form>
-          )}
+          <WaitlistForm {...props} />
         </div>
       </div>
     </section>
+  );
+}
+
+/** Opens the phone's share sheet, or copies the link where there is not one. */
+function ShareButton({ url, label, copied }: { url: string; label: string; copied: string }) {
+  const [done, setDone] = useState(false);
+  const share = async () => {
+    try {
+      if (navigator.share) return await navigator.share({ url });
+      await navigator.clipboard.writeText(url);
+      setDone(true);
+    } catch {
+      // Share sheet closed, or copying blocked: nothing to do.
+    }
+  };
+  return (
+    <button type="button" onClick={share} className="min-h-11 w-full rounded-full bg-berry px-6 py-3 font-display font-semibold text-white transition hover:bg-berry-deep">
+      <span aria-live="polite">{done ? copied : label}</span>
+    </button>
   );
 }
 

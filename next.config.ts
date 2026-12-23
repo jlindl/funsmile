@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Short links for social bios. The source is saved with each sign-up. Temporary, so they can be repointed.
+      { source: "/tiktok", destination: "/waitlist?src=tiktok", permanent: false },
+      { source: "/instagram", destination: "/waitlist?src=instagram", permanent: false },
       // Flavours renamed before launch.
       { source: "/flavours/watermelon-fresh", destination: "/flavours/watermelon-wave", permanent: true },
       { source: "/flavours/cotton-candy", destination: "/flavours/strawberry-smile", permanent: true },

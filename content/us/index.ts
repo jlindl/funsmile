@@ -75,6 +75,7 @@ const content: MarketContent = {
     doneTitle: "You're in!",
     doneBody: "Watch your inbox. You will hear from us when FunSmile is ready to ship.",
     error: "That didn't go through. Give it another try.",
+    consent: "By signing up, you agree to receive launch news from Funsmile Limited by email. You can unsubscribe whenever you like.",
   },
   home: {
     metaTitle: "FunSmile US | Fluoride Free Flavored Toothpaste with Hydroxyapatite",

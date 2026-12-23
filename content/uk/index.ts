@@ -75,6 +75,17 @@ const content: MarketContent = {
     doneTitle: "You're on the list!",
     doneBody: "We'll email you as soon as FunSmile is ready to launch.",
     error: "Something went wrong. Please try again.",
+    consent: "By joining, you agree to get launch emails from Funsmile Limited. Unsubscribe any time.",
+    share: "Share it with a mate",
+    shareCopied: "Link copied",
+  },
+  waitlistPage: {
+    metaTitle: "Join the Launch List",
+    metaDescription: `Bored of mint? Join the FunSmile launch list for the launch date, early access and flavour sneak peeks. Flavoured toothpaste in a pump, launching ${LAUNCH_YEAR}.`,
+    eyebrow: `Launching ${LAUNCH_YEAR}`,
+    h1: "Mint is boring. Get on the list.",
+    intro: "FunSmile is flavoured toothpaste in a no-mess pump: Blue Raspberry, Strawberry Smile and Watermelon Wave.",
+    perks: ["The launch date first", "Early access", "Flavour sneak peeks"],
   },
   home: {
     metaTitle: "FunSmile | Flavoured Toothpaste in a Pump, Launching 2027",
