@@ -24,7 +24,7 @@ export default function Footer({ market }: { market: MarketId }) {
         <Bubbles count={6} className="hidden opacity-40 sm:block" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 pb-12 pt-6 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12 md:pb-14 md:pt-8">
           <div className="col-span-2 md:col-span-1">
-            <Logo tone="light" className="text-[2.6rem]" />
+            <Logo tone="light" className="w-44" />
             <p className="mt-7 max-w-xs text-white/75">{c.ui.footerBlurb}</p>
             <Link
               href={waitlistHref(market)}

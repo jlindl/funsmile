@@ -19,7 +19,7 @@ type Props = {
 export default function PackArt({ flavour, version, alt, className = "", priority }: Props) {
   const src = flavour.art[version];
   if (src) {
-    return <Image src={src} alt={alt} width={320} height={1500} priority={priority} className={className} />;
+    return <Image src={src} alt={alt} width={452} height={2100} priority={priority} className={className} />;
   }
   const id = `pack-${flavour.slug}`;
   return (
