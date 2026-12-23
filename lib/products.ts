@@ -18,15 +18,15 @@ export type FlavourBase = {
   /**
    * Approved pack renders, per version. Leave a version out until its final artwork exists:
    * the site then draws a plain placeholder pump instead (components/PackArt.tsx).
-   * The fluoride renders use the 29 Nov 2026 print files. There is no fluoride free artwork yet.
+   * Made from the 29 Nov 2026 print files in Jakzwite HQ, front panel only.
    */
   art: Partial<Record<Version, string>>;
 };
 
 export const flavourBases: FlavourBase[] = [
-  { slug: "blue-raspberry", colour: "#2346d8", soft: "#e1e9fc", deep: "#18278a", pop: "#2ec5f5", art: { fluoride: "/products/blue-raspberry.webp" } },
-  { slug: "strawberry-smile", colour: "#e4173e", soft: "#ffe3e8", deep: "#a50f2b", pop: "#ffc2df", art: { fluoride: "/products/strawberry-smile.webp" } },
-  { slug: "watermelon-wave", colour: "#ff6b81", soft: "#ffeaed", deep: "#0f7a3d", pop: "#04993b", art: { fluoride: "/products/watermelon-wave.webp" } },
+  { slug: "blue-raspberry", colour: "#2346d8", soft: "#e1e9fc", deep: "#18278a", pop: "#2ec5f5", art: { fluoride: "/products/blue-raspberry.webp", "fluoride-free": "/products/blue-raspberry-fluoride-free.webp" } },
+  { slug: "strawberry-smile", colour: "#e4173e", soft: "#ffe3e8", deep: "#a50f2b", pop: "#ffc2df", art: { fluoride: "/products/strawberry-smile.webp", "fluoride-free": "/products/strawberry-smile-fluoride-free.webp" } },
+  { slug: "watermelon-wave", colour: "#ff6b81", soft: "#ffeaed", deep: "#0f7a3d", pop: "#04993b", art: { fluoride: "/products/watermelon-wave.webp", "fluoride-free": "/products/watermelon-wave-fluoride-free.webp" } },
 ];
 
 export type Flavour = FlavourBase & FlavourCopy;
