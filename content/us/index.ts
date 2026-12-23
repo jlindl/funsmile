@@ -67,7 +67,7 @@ const content: MarketContent = {
   waitlist: {
     eyebrow: "Early list",
     title: "Want first dibs on FunSmile?",
-    sub: "Drop your email and we will tell you the moment it is available in the US. Launch news only.",
+    sub: "Drop your email and we will tell you the moment it is available in the US.",
     legend: "Which flavor are you most excited about? (optional)",
     emailLabel: "Your email",
     button: "Sign me up",
@@ -76,6 +76,11 @@ const content: MarketContent = {
     doneBody: "Watch your inbox. You will hear from us when FunSmile is ready to ship.",
     error: "That didn't go through. Give it another try.",
     consent: "By signing up, you agree to receive emails from Funsmile Limited with launch news, new flavors and deals. You can unsubscribe whenever you like.",
+  },
+  popup: {
+    title: "Tired of minty everything?",
+    body: "Leave your email and we will let you know the moment FunSmile reaches the US.",
+    close: "Maybe later",
   },
   home: {
     metaTitle: "FunSmile US | Fluoride Free Flavored Toothpaste with Hydroxyapatite",

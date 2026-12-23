@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Bubbles from "@/components/ui/Bubbles";
 import Icon from "@/components/ui/Icon";
@@ -34,15 +34,20 @@ export type WaitlistProps = {
   };
 };
 
+/** Set once someone has joined, so the pop-up never asks them again. */
+export const JOINED_KEY = "fs-joined";
+
 /** Page the visitor signed up on, plus where they came from, e.g. "/waitlist (tiktok)". Not kept as ?src= because HQ drops query strings. */
-function pageWithSource() {
+function pageWithSource(place?: string) {
   const q = new URLSearchParams(window.location.search);
   const src = (q.get("src") ?? q.get("utm_source") ?? "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
-  return window.location.pathname + (src ? ` (${src})` : "");
+  const notes = [src, place].filter(Boolean).join(", ");
+  return window.location.pathname + (notes ? ` (${notes})` : "");
 }
 
 /** The sign-up form itself. Used by the section below and by the /waitlist page. */
-export function WaitlistForm({ market, flavours, copy, className = "mt-10", shareUrl }: WaitlistProps & { className?: string; shareUrl?: string }) {
+export function WaitlistForm({ market, flavours, copy, className = "mt-10", shareUrl, place, emailOnly, onJoined }: WaitlistProps & { onJoined?: () => void; className?: string; shareUrl?: string; /** Saved with the sign-up, e.g. "popup". */ place?: string; emailOnly?: boolean }) {
+  const emailId = useId();
   const [email, setEmail] = useState("");
   const [flavour, setFlavour] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -54,9 +59,15 @@ export function WaitlistForm({ market, flavours, copy, className = "mt-10", shar
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, flavour, market, page: pageWithSource() }),
+        body: JSON.stringify({ email, flavour, market, page: pageWithSource(place) }),
       });
       setStatus(res.ok ? "done" : "error");
+      if (res.ok) {
+        onJoined?.();
+        try {
+          localStorage.setItem(JOINED_KEY, "1");
+        } catch {}
+      }
       // Counted in GA4 only when the visitor accepted cookies (gtag is not on the page otherwise). No email is sent.
       if (res.ok) window.gtag?.("event", "generate_lead", { market, flavour: flavour ?? "none" });
     } catch {
@@ -85,7 +96,7 @@ export function WaitlistForm({ market, flavours, copy, className = "mt-10", shar
   ) : (
     <form onSubmit={submit} className={className}>
       <input type="hidden" name="market" value={market} />
-      <fieldset>
+      {!emailOnly && <fieldset>
         <legend className="font-display text-lg font-semibold">{copy.legend}</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {flavours.map((f) => {
@@ -104,11 +115,11 @@ export function WaitlistForm({ market, flavours, copy, className = "mt-10", shar
             );
           })}
         </div>
-      </fieldset>
-      <div className="mt-6 flex flex-col gap-3 rounded-[2rem] bg-white p-2 shadow-[0_10px_30px_-10px_rgba(30,27,75,0.4)] sm:flex-row">
-        <label htmlFor="waitlist-email" className="sr-only">{copy.emailLabel}</label>
+      </fieldset>}
+      <div className={`${emailOnly ? "" : "mt-6"} flex flex-col gap-3 rounded-[2rem] bg-white p-2 shadow-[0_10px_30px_-10px_rgba(30,27,75,0.4)] sm:flex-row`}>
+        <label htmlFor={emailId} className="sr-only">{copy.emailLabel}</label>
         <input
-          id="waitlist-email"
+          id={emailId}
           type="email"
           required
           autoComplete="email"

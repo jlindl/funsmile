@@ -79,6 +79,11 @@ const content: MarketContent = {
     share: "Share it with a mate",
     shareCopied: "Link copied",
   },
+  popup: {
+    title: "Bored of mint?",
+    body: "Be first to hear when FunSmile launches, with early access and flavour sneak peeks.",
+    close: "No thanks",
+  },
   waitlistPage: {
     metaTitle: "Join the Launch List",
     metaDescription: `Bored of mint? Join the FunSmile launch list for the launch date, early access and flavour sneak peeks. Flavoured toothpaste in a pump, launching ${LAUNCH_YEAR}.`,
