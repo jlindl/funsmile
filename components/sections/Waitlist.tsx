@@ -34,11 +34,11 @@ export type WaitlistProps = {
   };
 };
 
-/** Page the visitor signed up on, plus where they came from (?src=tiktok or ?utm_source=tiktok). */
+/** Page the visitor signed up on, plus where they came from, e.g. "/waitlist (tiktok)". Not kept as ?src= because HQ drops query strings. */
 function pageWithSource() {
   const q = new URLSearchParams(window.location.search);
   const src = (q.get("src") ?? q.get("utm_source") ?? "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
-  return window.location.pathname + (src ? `?src=${src}` : "");
+  return window.location.pathname + (src ? ` (${src})` : "");
 }
 
 /** The sign-up form itself. Used by the section below and by the /waitlist page. */
