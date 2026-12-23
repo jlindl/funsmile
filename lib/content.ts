@@ -90,7 +90,13 @@ export type MarketContent = {
     doneTitle: string;
     doneBody: string;
     error: string;
+    /** Shown under the form: who will email and that they can leave. */
+    consent: string;
+    share?: string;
+    shareCopied?: string;
   };
+  /** The standalone page linked from social bios. Only markets with a "waitlist" path have it. */
+  waitlistPage?: { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; intro: string; perks: string[] };
   home: {
     metaTitle: string;
     metaDescription: string;

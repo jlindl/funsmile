@@ -33,6 +33,13 @@ export function faqMetadata(market: MarketId): Metadata {
   return pageMetadata({ market, path: pagePath(market, "faq"), title: f.metaTitle, description: f.metaDescription, alternates: pageAlternates("faq"), og: "faq" });
 }
 
+/** Social bio page. Noindex: it repeats the homepage form, so it should not compete with the homepage. */
+export function waitlistMetadata(market: MarketId): Metadata {
+  const w = getContent(market).waitlistPage;
+  if (!w) throw new Error(`No waitlist page content for market "${market}"`);
+  return pageMetadata({ market, path: pagePath(market, "waitlist"), title: w.metaTitle, description: w.metaDescription, noindex: true, og: "home" });
+}
+
 export function flavourMetadata(market: MarketId, slug: string): Metadata {
   const f = getFlavour(market, slug);
   if (!f) return {};
