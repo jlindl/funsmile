@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "@/components/ui/Logo";
-import Icon from "@/components/ui/Icon";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export type HeaderProps = {
@@ -30,7 +29,6 @@ export default function Header({ homeHref, waitlistHref, nav, ui }: HeaderProps)
         href={waitlistHref}
         className="flex items-center justify-center gap-2 bg-gradient-to-r from-candy via-[#b94dd6] to-sky px-4 py-2 text-center font-display text-sm font-semibold text-white"
       >
-        <Icon name="sparkle" className="h-4 w-4 shrink-0" />
         <span>
           {ui.announce} <span className="underline decoration-white/60 underline-offset-4">{ui.announceCta}</span>
         </span>

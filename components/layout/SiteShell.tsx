@@ -1,6 +1,7 @@
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WaitlistPopup from "@/components/WaitlistPopup";
 import SmoothScroll from "@/components/SmoothScroll";
 import JsonLd from "@/components/seo/JsonLd";
 import MarketBanner from "@/components/seo/MarketBanner";
@@ -8,6 +9,7 @@ import Analytics from "@/components/seo/Analytics";
 import { fredoka, nunito } from "@/lib/fonts";
 import { getContent } from "@/lib/content";
 import { marketIds, markets, type MarketId } from "@/lib/markets";
+import { defaultVersion, getFlavours } from "@/lib/products";
 import { hasPage, pagePath, waitlistHref } from "@/lib/routes";
 import { organizationLd, websiteLd } from "@/lib/seo";
 
@@ -44,6 +46,13 @@ export default function SiteShell({ market, children }: { market: MarketId; chil
         <Header homeHref={pagePath(market, "home")} waitlistHref={waitlistHref(market)} nav={nav} ui={c.ui} />
         <main id="main">{children}</main>
         <Footer market={market} />
+        <WaitlistPopup
+          market={market}
+          skipPath={hasPage(market, "waitlist") ? pagePath(market, "waitlist") : undefined}
+          form={c.waitlist}
+          popup={c.popup}
+          packs={getFlavours(market).flatMap((f) => f.art[defaultVersion(market)] ?? [])}
+        />
         <JsonLd data={[organizationLd(), websiteLd(market)]} />
         <Analytics gaId={process.env.NEXT_PUBLIC_GA_ID} text={c.ui.cookieText} accept={c.ui.cookieAccept} decline={c.ui.cookieDecline} />
         <VercelAnalytics />

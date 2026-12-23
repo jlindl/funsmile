@@ -95,6 +95,8 @@ export type MarketContent = {
     share?: string;
     shareCopied?: string;
   };
+  /** Pop-up shown once after a few seconds on the site. */
+  popup: { title: string; body: string; close: string };
   /** The standalone page linked from social bios. Only markets with a "waitlist" path have it. */
   waitlistPage?: { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; intro: string; perks: string[] };
   home: {
