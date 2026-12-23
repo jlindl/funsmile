@@ -75,7 +75,7 @@ const content: MarketContent = {
     doneTitle: "You're on the list!",
     doneBody: "We'll email you as soon as FunSmile is ready to launch.",
     error: "Something went wrong. Please try again.",
-    consent: "By joining, you agree to get launch emails from Funsmile Limited. Unsubscribe any time.",
+    consent: "By joining, you agree to get emails from Funsmile Limited about our launch, new flavours and offers. Unsubscribe any time.",
     share: "Share it with a mate",
     shareCopied: "Link copied",
   },
