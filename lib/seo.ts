@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { markets, type MarketId } from "@/lib/markets";
 import { pagePath, type Alternates } from "@/lib/routes";
-import { abs, BRAND, IS_PRODUCTION, NET_QUANTITY, PUMP_VOLUME, SITE_URL } from "@/lib/site";
+import { abs, BRAND, CONTACT_EMAIL, IS_PRODUCTION, NET_QUANTITY, PUMP_VOLUME, SITE_URL } from "@/lib/site";
 import type { Faq, VersionCopy } from "@/lib/content";
 import type { Flavour } from "@/lib/products";
 
@@ -71,6 +71,7 @@ export const organizationLd = () => ({
   name: BRAND,
   url: `${SITE_URL}/`,
   logo: abs("/icon.svg"),
+  email: CONTACT_EMAIL,
 });
 
 export const websiteLd = (market: MarketId) => {
