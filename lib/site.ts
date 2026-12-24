@@ -2,6 +2,7 @@
 export const SITE_URL = "https://funsmilelab.com";
 export const SITE_HOST = "funsmilelab.com";
 export const BRAND = "FunSmile";
+export const CONTACT_EMAIL = "hello@funsmilelab.com";
 
 export const LAUNCH_YEAR = 2027;
 export const PUMP_VOLUME = "60ml";

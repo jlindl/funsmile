@@ -8,7 +8,7 @@ import type { MarketId } from "@/lib/markets";
 import { getFlavours } from "@/lib/products";
 import { flavourPath, hasPage, pagePath, waitlistHref } from "@/lib/routes";
 import { getPosts } from "@/lib/blog";
-import { BRAND, LAB_REPORTS_READY } from "@/lib/site";
+import { BRAND, CONTACT_EMAIL, LAB_REPORTS_READY } from "@/lib/site";
 
 export default function Footer({ market }: { market: MarketId }) {
   const c = getContent(market);
@@ -32,6 +32,11 @@ export default function Footer({ market }: { market: MarketId }) {
             >
               {c.ui.notifyLong}
             </Link>
+            <p className="mt-6">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/80 underline-offset-2 transition hover:text-white hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
           <FooterCol title={c.ui.footerFlavoursTitle} links={getFlavours(market).map((f) => ({ href: flavourPath(market, f.slug), label: f.name }))} />
           <FooterCol title={c.ui.footerLearnTitle} links={learn} />
